@@ -1,0 +1,38 @@
+ph-content setup — read this before double-clicking
+=====================================================
+
+You should have two files:
+  • ph-content-setup.command   (the installer)
+  • READ-ME-FIRST.txt          (this file)
+
+Because the installer came from the internet, macOS will block it the
+first time you try to open it. That's normal. To get past the block:
+
+  1. In Finder, RIGHT-CLICK on "ph-content-setup.command"
+     (or hold the Control key and click it).
+  2. Choose "Open" from the menu.
+  3. A warning will appear saying Apple can't verify the developer.
+     Click "Open" again.
+
+Terminal will open and the installer will run. Follow the prompts.
+
+You only need to do the right-click trick once — after that you can
+double-click the file normally.
+
+What the installer does
+-----------------------
+  • Installs Apple's developer tools if needed (a popup will appear).
+  • Downloads the ph-content folder to your Mac (default: your home
+    folder, i.e. /Users/<you>/ph-content).
+  • Sets up an hourly background job that keeps the folder in sync.
+  • Checks whether Claude Desktop is installed and opens the download
+    page if not.
+  • Opens the ph-content folder in Finder when it's done.
+
+If something goes wrong
+-----------------------
+The most common cause of a failed install is not having access to the
+private GitHub repo yet. If the installer says "Clone failed", message
+Jack or Rob and they'll sort your access.
+
+You can re-run the installer any time — it's safe to run repeatedly.
