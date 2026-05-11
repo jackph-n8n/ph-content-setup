@@ -8,9 +8,11 @@ This repo exists so non-technical editors can download a single file and get set
 
 Download the latest installer here:
 
-**[Download ph-content-setup.command](https://github.com/jackph-n8n/ph-content-setup/releases/latest/download/ph-content-setup.command)**
+**[Download ph-content-setup.zip](https://github.com/jackph-n8n/ph-content-setup/releases/latest/download/ph-content-setup.zip)**
 
-Then follow the instructions in [READ-ME-FIRST.txt](READ-ME-FIRST.txt) — the short version is **right-click the file and choose Open** the first time, because macOS blocks downloaded scripts by default.
+macOS will auto-unzip it. Inside you'll find `ph-content-setup.command` (the installer) and `READ-ME-FIRST.txt` (instructions). Read the txt file before double-clicking the .command — macOS blocks unsigned downloaded scripts and you need to unblock it once via System Settings.
+
+> **Why a .zip and not the .command directly?** GitHub Releases strips Unix executable permissions from raw file downloads, which makes the .command fail with a "you do not have appropriate access privileges" error. The zip format preserves permissions, so the unzipped file is ready to run.
 
 ## What's in this repo
 
@@ -35,9 +37,12 @@ The canonical source for both files lives in the main repo under `ph-content/scr
 ```bash
 cp ../ph-content/scripts/ph-content-setup.command .
 cp ../ph-content/scripts/READ-ME-FIRST.txt .
+chmod +x ph-content-setup.command
+rm -f ph-content-setup.zip
+zip ph-content-setup.zip ph-content-setup.command READ-ME-FIRST.txt
 git add -A && git commit -m "Sync installer from ph-content"
 git push
-gh release create vX.Y.Z ph-content-setup.command READ-ME-FIRST.txt --generate-notes
+gh release create vX.Y.Z ph-content-setup.zip --generate-notes
 ```
 
-The `latest/download` URL above always points to the newest release, so you never have to update the download link in Slack/email.
+The `chmod +x` and re-zip steps are important — the zip is what preserves the executable bit when editors download it. The `latest/download` URL always points to the newest release, so you never have to update the download link in Slack/email.
