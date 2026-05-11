@@ -6,18 +6,50 @@ You should have two files:
   • READ-ME-FIRST.txt          (this file)
 
 Because the installer came from the internet, macOS will block it the
-first time you try to open it. That's normal. To get past the block:
+first time you try to open it. That's normal and harmless — the file
+just isn't signed by an Apple-registered developer. You have two ways
+past the block. Pick whichever works on your version of macOS.
 
-  1. In Finder, RIGHT-CLICK on "ph-content-setup.command"
-     (or hold the Control key and click it).
+
+Step 1 — try to open the file
+-----------------------------
+Double-click "ph-content-setup.command".
+
+If it just opens and runs, you're done — follow the prompts in
+Terminal. Skip the rest of this file.
+
+If you see a dialog saying something like "Apple could not verify..."
+or "...cannot be opened because it is from an unidentified developer",
+keep going.
+
+
+Step 2 — unblock it
+-------------------
+
+OPTION A — On macOS Sequoia (15) or newer:
+
+  1. In the warning dialog, click "Done" (don't move the file to the
+     Bin — leave it where it is).
+  2. Open System Settings (Apple menu → System Settings).
+  3. Click "Privacy & Security" in the left sidebar.
+  4. Scroll down to the "Security" section. You'll see a message:
+       "ph-content-setup.command was blocked to protect your Mac."
+  5. Click "Open Anyway" next to that message.
+  6. Enter your Mac password or use Touch ID.
+  7. A second dialog appears asking if you're sure — click "Open
+     Anyway" again.
+  8. Terminal will open and the installer will run.
+
+OPTION B — On older macOS (Ventura/Sonoma or earlier):
+
+  1. In Finder, RIGHT-CLICK "ph-content-setup.command" (or hold
+     Control and click it).
   2. Choose "Open" from the menu.
-  3. A warning will appear saying Apple can't verify the developer.
-     Click "Open" again.
+  3. A warning will appear — click "Open" to confirm.
 
-Terminal will open and the installer will run. Follow the prompts.
+You only need to do this once. After the first successful run you can
+double-click the file like any other.
 
-You only need to do the right-click trick once — after that you can
-double-click the file normally.
 
 What the installer does
 -----------------------
@@ -28,6 +60,7 @@ What the installer does
   • Checks whether Claude Desktop is installed and opens the download
     page if not.
   • Opens the ph-content folder in Finder when it's done.
+
 
 If something goes wrong
 -----------------------
